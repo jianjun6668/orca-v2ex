@@ -2,8 +2,13 @@
   "manifestVersion": 2,
   "id": "v2ex",
   "name": "V2EX",
-  "version": "0.2.0",
-  "description": "在 Orca 侧边栏预览 V2EX 热门、最新及节点话题，支持 Token 登录、提醒查看、阅读正文与回复、记录已读与本地收藏。",
+  "version": "0.2.1",
+  "description": "等待 AI 执行任务或编写代码间隙，在 Orca 侧边栏顺手浏览 V2EX 热门、最新与全站节点话题，支持全站搜索、楼层记忆、Token 登录与提醒。",
+  "icon": "icon.png",
+  "cover": {
+    "path": "cover.jpg",
+    "alt": "V2EX for Orca 插件封面：深色极简开发界面背景上，左侧为带节点连线与薄荷绿微光的 V2 标识，右侧为侧边栏话题阅读界面。"
+  },
   "author": {
     "name": "jianjun6668",
     "url": "https://github.com/jianjun6668"
