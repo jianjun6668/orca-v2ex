@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "v2ex",
   "name": "V2EX",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "等待 AI 执行任务或编写代码间隙，在 Orca 侧边栏顺手浏览 V2EX 热门、最新与全站节点话题，支持全站搜索、楼层记忆、Token 登录与提醒。",
   "icon": "icon.png",
   "cover": {
@@ -11,21 +11,33 @@
   },
   "screenshots": [
     {
-      "path": "screenshots/feed.png",
-      "alt": "V2EX for Orca 侧边栏话题列表界面，顶栏平铺热门、最新与自定义常用节点。",
-      "caption": "一级频道直达：热门、最新与自选节点同排切换",
+      "path": "screenshots/dark-feed.jpg",
+      "alt": "Orca 深色主题下，右侧边栏 V2EX 插件展示热门与自选节点话题列表及新回复增量。",
+      "caption": "深色主题 · 与 Orca 对话区融为一体的低对比度侧边栏列表",
+      "theme": "dark"
+    },
+    {
+      "path": "screenshots/dark-nodes.jpg",
+      "alt": "Orca 深色主题下，V2EX 全站 1,386 个节点分类浮层管理面板。",
+      "caption": "深色主题 · 全站节点分类浮层管理与即时搜索",
+      "theme": "dark"
+    },
+    {
+      "path": "screenshots/light-feed.jpg",
+      "alt": "Orca 浅色主题下，右侧边栏 V2EX 插件展示热门与自选节点话题列表及新回复增量。",
+      "caption": "浅色主题 · 与 Orca 对话区融为一体的低对比度侧边栏列表",
       "theme": "light"
     },
     {
-      "path": "screenshots/nodes.png",
-      "alt": "V2EX 全站节点分类管理浮层，支持按热门、技术、Apple 等大类筛选及搜索勾选。",
-      "caption": "全站 1,386 节点分类浮层管理与即时搜索",
+      "path": "screenshots/light-nodes.jpg",
+      "alt": "Orca 浅色主题下，V2EX 全站 1,386 个节点分类浮层管理面板。",
+      "caption": "浅色主题 · 全站节点分类浮层管理与即时搜索",
       "theme": "light"
     },
     {
-      "path": "screenshots/detail.png",
-      "alt": "V2EX 话题正文与回复详情页，支持只看 OP、自动记忆楼层并一键跳转到新回复。",
-      "caption": "沉浸阅读正文与回复，支持只看 OP 与楼层新回复跳转",
+      "path": "screenshots/light-detail.jpg",
+      "alt": "Orca 浅色主题下，V2EX 话题正文与回复详情页，支持只看 OP 与一键跳转到新回复。",
+      "caption": "浅色主题 · 正文与回复阅读，支持只看 OP 与楼层新回复跳转",
       "theme": "light"
     }
   ],

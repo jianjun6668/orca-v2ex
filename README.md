@@ -14,9 +14,13 @@
 
 ## 界面预览
 
-| 话题列表 | 全站节点分类管理 | 正文与回复阅读 |
+| 深色主题 · 话题列表 | 深色主题 · 节点分类管理 |
+| --- | --- |
+| ![深色话题列表](screenshots/dark-feed.jpg) | ![深色节点管理](screenshots/dark-nodes.jpg) |
+
+| 浅色主题 · 话题列表 | 浅色主题 · 节点分类管理 | 浅色主题 · 正文与回复 |
 | --- | --- | --- |
-| ![话题列表](screenshots/feed.png) | ![全站节点分类管理](screenshots/nodes.png) | ![正文与回复阅读](screenshots/detail.png) |
+| ![浅色话题列表](screenshots/light-feed.jpg) | ![浅色节点管理](screenshots/light-nodes.jpg) | ![浅色正文与回复](screenshots/light-detail.jpg) |
 
 ## 安装
 
