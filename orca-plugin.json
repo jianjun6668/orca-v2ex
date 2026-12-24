@@ -1,0 +1,48 @@
+{
+  "manifestVersion": 2,
+  "id": "v2ex",
+  "name": "V2EX",
+  "version": "0.2.0",
+  "description": "在 Orca 侧边栏预览 V2EX 热门、最新及节点话题，支持 Token 登录、提醒查看、阅读正文与回复、记录已读与本地收藏。",
+  "author": {
+    "name": "jianjun6668",
+    "url": "https://github.com/jianjun6668"
+  },
+  "repository": "https://github.com/jianjun6668/orca-v2ex",
+  "homepage": "https://github.com/jianjun6668/orca-v2ex",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.310"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "contributes": {
+    "panels": [
+      {
+        "id": "v2ex",
+        "title": "V2EX",
+        "icon": {
+          "path": "M3.5 6.5 L7.5 17.5 L11.5 6.5 M14.2 9.2 C14.2 7.3 15.6 6.5 17.3 6.5 C19.1 6.5 20.3 7.6 20.3 9.2 C20.3 10.6 19.4 11.7 18 13 L14.1 17.5 L20.5 17.5",
+          "viewBox": "0 0 24 24",
+          "mode": "stroke"
+        },
+        "entry": "panel/index.html"
+      }
+    ],
+    "commands": [
+      {
+        "id": "refresh",
+        "title": "V2EX · 刷新当前话题"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    }
+  ],
+  "main": "worker.mjs"
+}
