@@ -1,5 +1,6 @@
 export const V2EX_BASE = "https://www.v2ex.com";
 export const SOV2EX_SEARCH_URL = "https://www.sov2ex.com/api/search";
+export const MAX_IMAGE_BYTES = 1_500_000;
 
 export const PRESET_NODES = [
   { name: "programmer", title: "程序员" },
@@ -471,6 +472,77 @@ export async function fetchFeed(tab, node, options = {}) {
     return data.map(normalizeTopicSummary).filter(Boolean);
   }
   throw new Error(`不支持的列表类型：${tab}`);
+}
+
+export function isSafePublicImageUrl(raw) {
+  let url;
+  try {
+    url = new URL(String(raw ?? "").trim());
+  } catch {
+    return false;
+  }
+  if (url.protocol !== "http:" && url.protocol !== "https:") return false;
+  const host = url.hostname.toLowerCase();
+  if (
+    !host ||
+    host === "localhost" ||
+    host === "::1" ||
+    host.endsWith(".local") ||
+    host.startsWith("127.") ||
+    host.startsWith("10.") ||
+    host.startsWith("192.168.") ||
+    host.startsWith("169.254.") ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(host)
+  ) {
+    return false;
+  }
+  return true;
+}
+
+export async function fetchImageDataUrl(
+  rawUrl,
+  { fetchImpl = fetch, timeoutMs = 10000, maxBytes = MAX_IMAGE_BYTES } = {},
+) {
+  check(isSafePublicImageUrl(rawUrl), "不支持的图片地址");
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetchImpl(rawUrl, {
+      headers: {
+        Accept: "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+        "User-Agent":
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+      },
+      redirect: "follow",
+      signal: controller.signal,
+    });
+    check(res.ok, `图片加载失败（HTTP ${res.status}）`);
+    const contentType = String(res.headers?.get?.("content-type") || "")
+      .split(";")[0]
+      .trim()
+      .toLowerCase();
+    check(
+      contentType.startsWith("image/") && contentType !== "image/svg+xml",
+      "不支持的图片格式",
+    );
+    const contentLength = Number(res.headers?.get?.("content-length") || 0);
+    check(!contentLength || contentLength <= maxBytes, "图片体积过大");
+    const buf = Buffer.from(await res.arrayBuffer());
+    check(buf.byteLength > 0 && buf.byteLength <= maxBytes, "图片体积过大");
+    return {
+      dataUrl: `data:${contentType};base64,${buf.toString("base64")}`,
+      contentType,
+      bytes: buf.byteLength,
+    };
+  } catch (err) {
+    if (err?.name === "AbortError") {
+      throw new Error("图片加载超时");
+    }
+    if (err instanceof Error) throw err;
+    throw new Error(String(err));
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export async function fetchAllNodes(options = {}) {

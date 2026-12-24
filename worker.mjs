@@ -5,6 +5,7 @@ import {
   deleteNotification,
   fetchAllNodes,
   fetchFeed,
+  fetchImageDataUrl,
   fetchMember,
   fetchNodeInfo,
   fetchNotifications,
@@ -40,6 +41,8 @@ export default function activate(orca) {
   const topicCache = createTtlCache(TOPIC_TTL_MS);
   const notifCache = createTtlCache(NOTIF_TTL_MS);
   const searchCache = createTtlCache(FEED_TTL_MS);
+  const imageCache = createTtlCache(600_000);
+  const imageCacheKeys = [];
 
   async function readJson(key, fallback) {
     try {
@@ -497,6 +500,20 @@ export default function activate(orca) {
   orca.panels.handle("nodes.reset", async () => {
     const nodes = await saveSelectedNodes(PRESET_NODES);
     return { nodes };
+  });
+
+  orca.panels.handle("image.fetch", async (input = {}) => {
+    const url = String(input?.url ?? "").trim();
+    const hit = imageCache.get(url);
+    if (hit) return hit.value;
+    const result = await fetchImageDataUrl(url);
+    if (imageCacheKeys.length >= 24) {
+      imageCache.clear();
+      imageCacheKeys.length = 0;
+    }
+    imageCache.set(url, result);
+    imageCacheKeys.push(url);
+    return result;
   });
 
   orca.panels.handle("feed", async (input = {}) => {

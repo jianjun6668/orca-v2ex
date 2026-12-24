@@ -7,12 +7,14 @@ import {
   extractTopicIdFromText,
   fetchAllNodes,
   fetchFeed,
+  fetchImageDataUrl,
   fetchMember,
   fetchNodeInfo,
   fetchNotifications,
   fetchTopicDetail,
   fetchTopicRepliesPage,
   fetchUserTopics,
+  isSafePublicImageUrl,
   normalizeReply,
   normalizeTopic,
   parseTimestampSec,
@@ -412,4 +414,27 @@ test("classifyNode and fetchAllNodes group and sort nodes by activity", async ()
   assert.equal(all[1].category, "apple");
   assert.equal(all[2].name, "rust");
   assert.equal(all[2].category, "tech");
+});
+
+test("isSafePublicImageUrl blocks private hosts and fetchImageDataUrl encodes image", async () => {
+  assert.equal(isSafePublicImageUrl("https://cdn.nodeimage.com/a.png"), true);
+  assert.equal(isSafePublicImageUrl("http://127.0.0.1/secret.png"), false);
+  assert.equal(isSafePublicImageUrl("http://localhost:3000/a.png"), false);
+  assert.equal(isSafePublicImageUrl("file:///etc/passwd"), false);
+
+  const bytes = new Uint8Array([137, 80, 78, 71]);
+  const fetchImpl = async () => ({
+    ok: true,
+    status: 200,
+    headers: {
+      get: (k) => (k.toLowerCase() === "content-type" ? "image/png" : "4"),
+    },
+    arrayBuffer: async () => bytes.buffer,
+  });
+
+  const res = await fetchImageDataUrl("https://cdn.nodeimage.com/a.png", {
+    fetchImpl,
+  });
+  assert.ok(res.dataUrl.startsWith("data:image/png;base64,"));
+  assert.equal(res.bytes, 4);
 });

@@ -783,6 +783,67 @@
         color: var(--fg);
         background: var(--surface-hover);
       }
+      .rich-img-wrap {
+        margin: 6px 0;
+      }
+      .rich-img {
+        display: block;
+        max-width: 100%;
+        max-height: 360px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 5px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        cursor: zoom-in;
+      }
+      .img-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: color-mix(in srgb, var(--bg) 88%, #000 12%);
+        backdrop-filter: blur(6px);
+        display: flex;
+        flex-direction: column;
+      }
+      .lightbox-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7px 12px;
+        border-bottom: 1px solid var(--line);
+        font-size: 11px;
+        color: var(--fg-muted);
+        flex-shrink: 0;
+      }
+      .lightbox-stage {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        cursor: zoom-out;
+      }
+      .lightbox-stage img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 4px;
+        box-shadow: 0 8px 28px color-mix(in srgb, #000 22%, transparent);
+      }
+      .lightbox-stage.actual {
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+      .lightbox-stage.actual img {
+        max-width: none;
+        max-height: none;
+      }
       .replies-head {
         margin: 16px 0 6px;
         padding-top: 12px;
@@ -1160,6 +1221,21 @@
       </footer>
     </section>
 
+    <!-- Image Lightbox -->
+    <div id="img-lightbox" class="img-lightbox" hidden>
+      <div class="lightbox-bar">
+        <span id="lightbox-host">图片预览</span>
+        <div class="actions">
+          <button id="lightbox-zoom" type="button" class="btn">原尺寸</button>
+          <button id="lightbox-open" type="button" class="btn">原图 ↗</button>
+          <button id="lightbox-close" type="button" class="btn">关闭</button>
+        </div>
+      </div>
+      <div id="lightbox-stage" class="lightbox-stage">
+        <img id="lightbox-img" alt="" />
+      </div>
+    </div>
+
     <script>
       const $ = (id) => document.getElementById(id);
       const request = (name, input) => orca.plugin.request(name, input);
@@ -1276,6 +1352,38 @@
         }
       }
 
+      let lightboxUrl = "";
+
+      function openLightbox(dataUrl, originalUrl, host) {
+        lightboxUrl = originalUrl || "";
+        $("lightbox-img").src = dataUrl;
+        $("lightbox-host").textContent = host || "图片预览";
+        $("lightbox-stage").classList.remove("actual");
+        $("lightbox-zoom").textContent = "原尺寸";
+        $("img-lightbox").hidden = false;
+      }
+
+      function closeLightbox() {
+        $("img-lightbox").hidden = true;
+        $("lightbox-img").removeAttribute("src");
+        lightboxUrl = "";
+      }
+
+      $("lightbox-close").onclick = closeLightbox;
+      $("lightbox-open").onclick = () => {
+        if (lightboxUrl) openExternal(lightboxUrl);
+      };
+      $("lightbox-zoom").onclick = () => {
+        const stage = $("lightbox-stage");
+        const isActual = stage.classList.toggle("actual");
+        $("lightbox-zoom").textContent = isActual ? "适应窗口" : "原尺寸";
+      };
+      $("lightbox-stage").onclick = (e) => {
+        if (e.target === $("lightbox-stage") || e.target === $("lightbox-img")) {
+          closeLightbox();
+        }
+      };
+
       function openExternal(url) {
         const safe = resolveV2exUrl(url);
         if (!safe) return;
@@ -1363,13 +1471,33 @@
             try {
               host = new URL(src).hostname.replace(/^www\./, "");
             } catch {}
+            const wrap = document.createElement("div");
+            wrap.className = "rich-img-wrap";
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "img-chip";
-            btn.textContent = `[img: ${host}]`;
+            btn.textContent = `[加载图片: ${host}…]`;
             btn.title = src;
             btn.onclick = () => openExternal(src);
-            return btn;
+            wrap.append(btn);
+
+            request("image.fetch", { url: src })
+              .then((res) => {
+                if (!wrap.isConnected || !res?.dataUrl) return;
+                const img = document.createElement("img");
+                img.className = "rich-img";
+                img.src = res.dataUrl;
+                img.alt = node.getAttribute("alt") || host;
+                img.title = `点击放大查看 (${host})`;
+                img.onclick = () => openLightbox(res.dataUrl, src, host);
+                wrap.replaceChildren(img);
+              })
+              .catch(() => {
+                if (!wrap.isConnected) return;
+                btn.textContent = `[查看原图: ${host} ↗]`;
+              });
+
+            return wrap;
           }
 
           if (tag === "SCRIPT" || tag === "STYLE" || tag === "IFRAME") {
@@ -2854,7 +2982,10 @@
         const typing = tag === "INPUT" || tag === "TEXTAREA";
 
         if (e.key === "Escape") {
-          if (state.activeTopicId !== null) {
+          if (!$("img-lightbox").hidden) {
+            e.preventDefault();
+            closeLightbox();
+          } else if (state.activeTopicId !== null) {
             e.preventDefault();
             backToList();
           } else if (!$("auth-drawer").hidden) {
