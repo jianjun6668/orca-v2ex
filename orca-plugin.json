@@ -2,13 +2,33 @@
   "manifestVersion": 2,
   "id": "v2ex",
   "name": "V2EX",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "等待 AI 执行任务或编写代码间隙，在 Orca 侧边栏顺手浏览 V2EX 热门、最新与全站节点话题，支持全站搜索、楼层记忆、Token 登录与提醒。",
   "icon": "icon.png",
   "cover": {
     "path": "cover.jpg",
     "alt": "V2EX for Orca 插件封面：深色极简开发界面背景上，左侧为带节点连线与薄荷绿微光的 V2 标识，右侧为侧边栏话题阅读界面。"
   },
+  "screenshots": [
+    {
+      "path": "screenshots/feed.png",
+      "alt": "V2EX for Orca 侧边栏话题列表界面，顶栏平铺热门、最新与自定义常用节点。",
+      "caption": "一级频道直达：热门、最新与自选节点同排切换",
+      "theme": "light"
+    },
+    {
+      "path": "screenshots/nodes.png",
+      "alt": "V2EX 全站节点分类管理浮层，支持按热门、技术、Apple 等大类筛选及搜索勾选。",
+      "caption": "全站 1,386 节点分类浮层管理与即时搜索",
+      "theme": "light"
+    },
+    {
+      "path": "screenshots/detail.png",
+      "alt": "V2EX 话题正文与回复详情页，支持只看 OP、自动记忆楼层并一键跳转到新回复。",
+      "caption": "沉浸阅读正文与回复，支持只看 OP 与楼层新回复跳转",
+      "theme": "light"
+    }
+  ],
   "author": {
     "name": "jianjun6668",
     "url": "https://github.com/jianjun6668"

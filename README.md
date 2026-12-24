@@ -12,6 +12,12 @@
 - **Token 登录与个人中心**：支持通过 V2EX Personal Access Token 登录（加密保存于 Orca `secrets:own`），解锁 API v2、提醒列表与后台轮询未读角标、我发布的主题追踪与快捷加附言入口。
 - **键盘快捷操作**：`j / k` 选帖、`Enter` 打开、`Esc` 返回或收起浮层、`/` 搜索、`r` 刷新、`[ / ]` 切换频道。
 
+## 界面预览
+
+| 话题列表 | 全站节点分类管理 | 正文与回复阅读 |
+| --- | --- | --- |
+| ![话题列表](screenshots/feed.png) | ![全站节点分类管理](screenshots/nodes.png) | ![正文与回复阅读](screenshots/detail.png) |
+
 ## 安装
 
 ```bash
