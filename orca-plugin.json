@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "v2ex",
   "name": "V2EX",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "等待 AI 执行任务或编写代码间隙，在 Orca 侧边栏顺手浏览 V2EX 热门、最新与全站节点话题，支持全站搜索、楼层记忆、Token 登录与提醒。",
   "icon": "icon.png",
   "cover": {

@@ -33,10 +33,16 @@ orca plugin install jianjun6668/orca-v2ex
 ```text
 v2ex/
 ├── orca-plugin.json   # 插件清单
-├── worker.mjs         # 后台 Worker（V2EX API v1/v2、SOV2EX、缓存、本地存储与加密 Token）
+├── worker.mjs         # 后台 Worker（V2EX API v1/v2、SOV2EX、图片代理、缓存与加密存储）
 ├── core.mjs           # 接口封装、数据标准化与节点分类逻辑
 ├── panel/
-│   └── index.html     # 侧边栏低对比度界面
+│   ├── index.html     # 侧边栏骨架结构
+│   ├── style.css      # 主题变量与低对比度样式
+│   ├── state.js       # 共享状态与工具函数
+│   ├── rich.js        # 富文本安全渲染、内联图片与 Lightbox
+│   ├── nodes.js       # 顶栏频道条、拖拽排序与全站节点浮层
+│   ├── detail.js      # 详情页、附言、回复分页与楼层记忆
+│   └── app.js         # 列表、搜索、个人中心与快捷键入口
 ├── offline.test.mjs   # 离线单元测试
 └── README.md
 ```
