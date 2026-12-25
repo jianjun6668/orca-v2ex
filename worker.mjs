@@ -1,3 +1,4 @@
+import { spawn } from "node:child_process";
 import {
   NODE_CATEGORIES,
   PRESET_NODES,
@@ -514,6 +515,26 @@ export default function activate(orca) {
     imageCache.set(url, result);
     imageCacheKeys.push(url);
     return result;
+  });
+
+  orca.panels.handle("clipboard.copy", async (input = {}) => {
+    const text = String(input?.text ?? "");
+    if (!text) return false;
+    const cmd =
+      process.platform === "darwin"
+        ? ["pbcopy", []]
+        : process.platform === "win32"
+          ? ["clip", []]
+          : ["xclip", ["-selection", "clipboard"]];
+    await new Promise((resolve, reject) => {
+      const child = spawn(cmd[0], cmd[1], { stdio: ["pipe", "ignore", "ignore"] });
+      child.on("error", reject);
+      child.on("close", (code) =>
+        code === 0 ? resolve() : reject(new Error(`clipboard exit ${code}`)),
+      );
+      child.stdin.end(text, "utf8");
+    });
+    return true;
   });
 
   orca.panels.handle("feed", async (input = {}) => {
